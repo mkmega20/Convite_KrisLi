@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocolo CHURRAS_2026.sh</title>
+    <style>
+        body { background-color: #050505; color: #00ff00; font-family: 'Courier New', monospace; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; padding: 20px; overflow: hidden; }
+        .container { text-align: center; max-width: 600px; width: 100%; }
+        #terminal { display: none; background: #000; border: 1px solid #00ff00; padding: 20px; box-shadow: 0 0 20px rgba(0,255,0,0.5); text-align: left; min-height: 280px; }
+        #status-inicial { color: #f00; font-weight: bold; cursor: pointer; user-select: none; }
+        .header { border-bottom: 1px solid #00ff00; padding-bottom: 10px; margin-bottom: 15px; display: flex; justify-content: space-between; font-size: 0.8rem; }
+        #output { white-space: pre-wrap; line-height: 1.5; font-size: 0.85rem; }
+        .cursor { display: inline-block; width: 8px; height: 15px; background: #0f0; animation: blink 1s infinite; }
+        @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+        #btn-convite { display: none; margin-top: 25px; padding: 12px 20px; color: #000; background-color: #00ff00; text-decoration: none; font-weight: bold; border-radius: 4px; border: none; cursor: pointer; display: none; }
+        .hint { color: #1a331a; font-size: 0.7rem; margin-top: 30px; text-transform: uppercase; border-top: 1px solid #1a331a; padding-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="bloqueio">
+            <h1 id="status-inicial" onclick="handleMobileClick()">> ACESSO_RESTRITO_ <span class="cursor"></span></h1>
+            <p style="color: #666;">Erro 403: Permissão insuficiente para visualizar o convite.</p>
+            <p class="hint">Dica: O segredo está no "Inspecionar" (F12). <br> (Mobile: Toque 3x no título)</p>
+        </div>
+
+        <div id="terminal">
+            <div class="header"><span>root@bday_system:~$ ssh localhost</span><span>[X]</span></div>
+            <div id="output"></div>
+            <span id="terminal-cursor" class="cursor"></span>
+            <div style="text-align: center;">
+                <a href="https://chat.whatsapp.com/DXmZrmeqPuC7MZYgMSrJhk" id="btn-convite" target="_blank">[_CONFIRMAR_PRESENÇA_]</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const output = document.getElementById('output');
+        const btn = document.getElementById('btn-convite');
+        const terminal = document.getElementById('terminal');
+        const bloqueio = document.getElementById('bloqueio');
+        
+        const mensagens = [
+            "> [!] INTRUSÃO DETECTADA NO CONSOLE...",
+            "> Descriptografando pacotes de dados...",
+            "> Olá, caro invasor.",
+            "> Você acaba de hackear o convite do meu aniversário!",
+            "> -------------------------------------------",
+            "> [INFO] CHURRASCO DO DEV 2026",
+            "> 🗓️ DATA: 04/01/2026",
+            "> 🕒 HORA: 11:20",
+            "> 📍 LOCAL: -15.920425448068228, -48.04986501483513",
+            "> 🥩 REGRAS: 1kg de Carne + Bebida",
+            "> 🚫 - Cara de cú = Alegria Total",
+            "> -------------------------------------------",
+            "> Gerando link de acesso seguro..."
+        ];
+
+        let i = 0;
+        let jaIniciou = false;
+
+        function iniciarTerminal() {
+            if (jaIniciou) return;
+            jaIniciou = true;
+            
+            setTimeout(() => {
+                bloqueio.style.display = 'none';
+                terminal.style.display = 'block';
+                digitar();
+            }, 500);
+
+            function digitar() {
+                if (i < mensagens.length) {
+                    output.innerHTML += mensagens[i] + "<br>";
+                    i++;
+                    setTimeout(digitar, 600); 
+                } else {
+                    btn.style.display = 'inline-block';
+                    document.getElementById('terminal-cursor').style.display = 'none';
+                }
+            }
+        }
+
+        const checkConsole = setInterval(() => {
+            const widthDiff = window.outerWidth - window.innerWidth > 160;
+            const heightDiff = window.outerHeight - window.innerHeight > 160;
+            if (widthDiff || heightDiff) {
+                iniciarTerminal();
+                clearInterval(checkConsole);
+            }
+        }, 500);
+
+        let clicks = 0;
+        function handleMobileClick() {
+            clicks++;
+            if (clicks >= 3) {
+                iniciarTerminal();
+            }
+        }
+        console.log("%c Ei! O que você está procurando aqui? 😉", "color: #00ff00; font-size: 20px;");
+    </script>
+</body>
+</html>
